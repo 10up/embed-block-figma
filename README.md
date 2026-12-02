@@ -16,7 +16,7 @@
 
 ## Requirements
 
-* PHP 7.4+
+* PHP 8.2+
 * [WordPress](http://wordpress.org) 6.6+
 
 ## Installation
