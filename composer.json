@@ -22,6 +22,7 @@
   "require-dev": {
     "10up/phpcs-composer": "^3.0",
     "sirbrillig/phpcs-changed": "^2.11",
+    "phpcompatibility/php-compatibility": "10.0.0-alpha2 as 9.99.99",
     "phpunit/phpunit": "^9.6",
     "yoast/phpunit-polyfills": "^4.0",
     "wp-phpunit/wp-phpunit": "^7.1"
