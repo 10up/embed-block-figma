@@ -5,7 +5,7 @@
  * Description:       Adds a Figma embed block to the WordPress Block Editor.
  * Version:           0.4.0
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
  * License:           GPL-2.0-or-later
@@ -34,7 +34,7 @@ define( 'FIGMA_BLOCK_DIST_PATH', FIGMA_BLOCK_PATH . 'dist/' );
  * @return string Minimum version required.
  */
 function minimum_php_requirement() {
-	return '7.4';
+	return '8.2';
 }
 
 /**
