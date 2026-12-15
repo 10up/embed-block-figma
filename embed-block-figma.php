@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/10up/embed-block-figma
  * Description:       Adds a Figma embed block to the WordPress Block Editor.
  * Version:           0.4.0
- * Requires at least: 6.6
+ * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
