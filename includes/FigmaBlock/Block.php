@@ -111,7 +111,7 @@ class Block {
 	 * Modify the embed default size for the case of Figma Embed blocks to allow supporting wide view using the native
 	 * aspect ratio classes provided by the editor.
 	 *
-	 * @param int[]  $size The array of dimensions for the size
+	 * @param int[]  $size The array of dimensions for the size.
 	 * @param string $url  The URL that should be embedded.
 	 *
 	 * @return int[]

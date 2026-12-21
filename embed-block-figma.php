@@ -84,5 +84,4 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	return;
 }
 
-$plugin = Plugin::get_instance();
-$plugin->enable();
+Plugin::get_instance()->enable();
