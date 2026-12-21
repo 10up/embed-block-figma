@@ -20,20 +20,26 @@
     "php": ">=8.2"
   },
   "require-dev": {
-    "10up/phpcs-composer": "^3.0",
-    "sirbrillig/phpcs-changed": "^2.11",
-    "phpcompatibility/php-compatibility": "10.0.0-alpha2 as 9.99.99",
     "phpunit/phpunit": "^9.6",
     "yoast/phpunit-polyfills": "^4.0",
-    "wp-phpunit/wp-phpunit": "^7.1"
+    "wp-phpunit/wp-phpunit": "^7.1",
+    "automattic/vipwpcs": "^3.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+    "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
+    "wp-coding-standards/wpcs": "^3.4"
   },
   "scripts": {
-    "lint": "phpcs .",
-    "lint-fix": "phpcbf ."
+    "format": "phpcbf --standard=phpcs.xml.dist",
+    "lint": "phpcs --standard=phpcs.xml.dist"
   },
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform": {
+      "php": "8.2"
     }
-  }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
