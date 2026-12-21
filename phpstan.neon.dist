@@ -20,6 +20,12 @@ parameters:
 		tmpDir: tests/_output/phpstan
 		bootstrapFiles:
 				- embed-block-figma.php
+		# The bootstrap runs the main file against the WordPress stubs, where these functions return null.
+		dynamicConstantNames:
+			FIGMA_BLOCK_URL: string
+			FIGMA_BLOCK_PATH: string
+			FIGMA_BLOCK_DIST_URL: string
+			FIGMA_BLOCK_DIST_PATH: string
 		paths:
 				- embed-block-figma.php
 				- includes/
