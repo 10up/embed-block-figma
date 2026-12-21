@@ -39,7 +39,6 @@ class Plugin {
 	 */
 	public function enable() {
 		add_action( 'init', array( $this, 'init' ), 20 );
-		add_action( 'init', array( $this, 'i18n' ) );
 	}
 
 	/**
@@ -50,14 +49,5 @@ class Plugin {
 	public function init() {
 		$block = new Block();
 		$block->setup();
-	}
-
-	/**
-	 * Load translations.
-	 *
-	 * @return void
-	 */
-	public function i18n() {
-		load_plugin_textdomain( 'embed-block-figma', false, FIGMA_BLOCK_PATH . '/languages' );
 	}
 }
