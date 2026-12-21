@@ -14,6 +14,8 @@ class Block {
 
 	/**
 	 * Set up needed hooks.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		wp_embed_register_handler(
@@ -30,9 +32,9 @@ class Block {
 	/**
 	 * Register the embed handler.
 	 *
-	 * @param array  $matches The RegEx matches.
-	 * @param array  $attr The attributes.
-	 * @param string $url The URL.
+	 * @param string[]             $matches The RegEx matches.
+	 * @param array<string, mixed> $attr    The attributes.
+	 * @param string               $url     The URL.
 	 * @return string|bool
 	 */
 	public function embed_handler( array $matches, array $attr, string $url ) {
@@ -62,6 +64,8 @@ class Block {
 
 	/**
 	 * Enqueue any needed block assets.
+	 *
+	 * @return void
 	 */
 	public function block_editor_assets() {
 		$js_asset = require_once FIGMA_BLOCK_DIST_PATH . 'js/figma-embed.asset.php';
@@ -82,7 +86,7 @@ class Block {
 	 * custom Figma one.
 	 *
 	 * @param \WP_REST_Response|\WP_HTTP_Response|\WP_Error|mixed $response Result to send to the client.
-	 * @param array                                               $handler  Route handler used for the request.
+	 * @param array<string, mixed>                                $handler  Route handler used for the request.
 	 * @param \WP_REST_Request                                    $request  Request used to generate the response.
 	 * @return \WP_REST_Response|\WP_HTTP_Response|\WP_Error|mixed Result to send to the client.
 	 */

@@ -21,6 +21,8 @@ class Plugin {
 
 	/**
 	 * Lazy initialize the plugin.
+	 *
+	 * @return Plugin
 	 */
 	public static function get_instance() {
 		if ( is_null( self::$instance ) ) {
@@ -32,6 +34,8 @@ class Plugin {
 
 	/**
 	 * Setup needed hooks.
+	 *
+	 * @return void
 	 */
 	public function enable() {
 		add_action( 'init', array( $this, 'init' ), 20 );
@@ -40,6 +44,8 @@ class Plugin {
 
 	/**
 	 * Initializes the plugin.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		$block = new Block();
@@ -48,6 +54,8 @@ class Plugin {
 
 	/**
 	 * Load translations.
+	 *
+	 * @return void
 	 */
 	public function i18n() {
 		load_plugin_textdomain( 'embed-block-figma', false, FIGMA_BLOCK_PATH . '/languages' );
