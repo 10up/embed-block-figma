@@ -14,25 +14,27 @@ class Block {
 
 	/**
 	 * Set up needed hooks.
+	 *
+	 * @return void
 	 */
 	public function setup() {
 		wp_embed_register_handler(
 			'figma',
 			'#https:\/\/[\w.-]+\.?figma.com\/([\w-]+)\/([0-9a-zA-Z]{22,128})(?:\/.*)?#i',
-			[ $this, 'embed_handler' ]
+			array( $this, 'embed_handler' )
 		);
 
-		add_action( 'enqueue_block_editor_assets', [ $this, 'block_editor_assets' ] );
-		add_filter( 'rest_request_after_callbacks', [ $this, 'filter_rest_request_after_callbacks' ], 10, 3 );
-		add_filter( 'embed_defaults', [ $this, 'embed_defaults_for_figma_block' ], 10, 2 );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'block_editor_assets' ) );
+		add_filter( 'rest_request_after_callbacks', array( $this, 'filter_rest_request_after_callbacks' ), 10, 3 );
+		add_filter( 'embed_defaults', array( $this, 'embed_defaults_for_figma_block' ), 10, 2 );
 	}
 
 	/**
 	 * Register the embed handler.
 	 *
-	 * @param array  $matches The RegEx matches.
-	 * @param array  $attr The attributes.
-	 * @param string $url The URL.
+	 * @param string[]             $matches The RegEx matches.
+	 * @param array<string, mixed> $attr    The attributes.
+	 * @param string               $url     The URL.
 	 * @return string|bool
 	 */
 	public function embed_handler( array $matches, array $attr, string $url ) {
@@ -62,6 +64,8 @@ class Block {
 
 	/**
 	 * Enqueue any needed block assets.
+	 *
+	 * @return void
 	 */
 	public function block_editor_assets() {
 		$js_asset = require_once FIGMA_BLOCK_DIST_PATH . 'js/figma-embed.asset.php';
@@ -82,7 +86,7 @@ class Block {
 	 * custom Figma one.
 	 *
 	 * @param \WP_REST_Response|\WP_HTTP_Response|\WP_Error|mixed $response Result to send to the client.
-	 * @param array                                               $handler  Route handler used for the request.
+	 * @param array<string, mixed>                                $handler  Route handler used for the request.
 	 * @param \WP_REST_Request                                    $request  Request used to generate the response.
 	 * @return \WP_REST_Response|\WP_HTTP_Response|\WP_Error|mixed Result to send to the client.
 	 */
@@ -111,7 +115,7 @@ class Block {
 	 * Modify the embed default size for the case of Figma Embed blocks to allow supporting wide view using the native
 	 * aspect ratio classes provided by the editor.
 	 *
-	 * @param int[]  $size The array of dimensions for the size
+	 * @param int[]  $size The array of dimensions for the size.
 	 * @param string $url  The URL that should be embedded.
 	 *
 	 * @return int[]
@@ -127,9 +131,9 @@ class Block {
 			return $size;
 		}
 
-		return [
+		return array(
 			'width'  => 600,
 			'height' => 452,
-		];
+		);
 	}
 }
