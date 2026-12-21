@@ -18,6 +18,10 @@
 
 namespace FigmaBlock;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // Useful global constants.
 define( 'FIGMA_BLOCK_VERSION', '0.4.0' );
 define( 'FIGMA_BLOCK_URL', plugin_dir_url( __FILE__ ) );
