@@ -34,8 +34,8 @@ class Plugin {
 	 * Setup needed hooks.
 	 */
 	public function enable() {
-		add_action( 'init', [ $this, 'init' ], 20 );
-		add_action( 'init', [ $this, 'i18n' ] );
+		add_action( 'init', array( $this, 'init' ), 20 );
+		add_action( 'init', array( $this, 'i18n' ) );
 	}
 
 	/**

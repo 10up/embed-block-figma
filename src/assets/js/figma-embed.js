@@ -9,15 +9,17 @@ import { registerBlockVariation } from '@wordpress/blocks';
  */
 import { IconColor } from './icon';
 
-registerBlockVariation('core/embed', {
+registerBlockVariation( 'core/embed', {
 	name: 'figma',
 	title: 'Figma',
-	description: __('Embed Figma designs.', 'embed-block-figma'),
+	description: __( 'Embed Figma designs.', 'embed-block-figma' ),
 	icon: { src: IconColor, foreground: 'transparent' },
-	patterns: [/https:\/\/[\w.-]+\.?figma.com\/([\w-]+)\/([0-9a-zA-Z]{22,128})(?:\/.*)?$/i],
+	patterns: [
+		/https:\/\/[\w.-]+\.?figma.com\/([\w-]+)\/([0-9a-zA-Z]{22,128})(?:\/.*)?$/i,
+	],
 	attributes: {
 		providerNameSlug: 'figma',
 		responsive: true,
 	},
-	isActive: (attributes) => attributes.providerNameSlug === 'figma',
-});
+	isActive: ( attributes ) => attributes.providerNameSlug === 'figma',
+} );

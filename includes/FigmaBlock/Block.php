@@ -19,12 +19,12 @@ class Block {
 		wp_embed_register_handler(
 			'figma',
 			'#https:\/\/[\w.-]+\.?figma.com\/([\w-]+)\/([0-9a-zA-Z]{22,128})(?:\/.*)?#i',
-			[ $this, 'embed_handler' ]
+			array( $this, 'embed_handler' )
 		);
 
-		add_action( 'enqueue_block_editor_assets', [ $this, 'block_editor_assets' ] );
-		add_filter( 'rest_request_after_callbacks', [ $this, 'filter_rest_request_after_callbacks' ], 10, 3 );
-		add_filter( 'embed_defaults', [ $this, 'embed_defaults_for_figma_block' ], 10, 2 );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'block_editor_assets' ) );
+		add_filter( 'rest_request_after_callbacks', array( $this, 'filter_rest_request_after_callbacks' ), 10, 3 );
+		add_filter( 'embed_defaults', array( $this, 'embed_defaults_for_figma_block' ), 10, 2 );
 	}
 
 	/**
@@ -127,9 +127,9 @@ class Block {
 			return $size;
 		}
 
-		return [
+		return array(
 			'width'  => 600,
 			'height' => 452,
-		];
+		);
 	}
 }
